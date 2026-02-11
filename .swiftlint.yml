@@ -1,0 +1,118 @@
+# SwiftLint Configuration for PDF Generator Project
+
+# Disabled rules (can be re-enabled as needed)
+disabled_rules:
+  - line_length
+  - file_length
+  - function_body_length
+  - type_body_length
+
+# Opt-in rules
+opt_in_rules:
+  - explicit_init
+  - explicit_type_interface
+  - fatal_error_message
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - overridden_super_call
+  - redundant_nil_coalescing
+  - strict_fileprivate
+  - unneeded_parentheses_in_closure_argument
+
+# Included paths
+included:
+  - PDFGenerator.swift
+  - generate_new_pdf.swift
+
+# Excluded paths
+excluded:
+  - Pods
+  - .build
+  - DerivedData
+
+# Line length
+line_length:
+  warning: 120
+  error: 200
+  ignores_function_declarations: true
+  ignores_comments: true
+  ignores_urls: true
+
+# File length
+file_length:
+  warning: 500
+  error: 1000
+
+# Function body length
+function_body_length:
+  warning: 50
+  error: 100
+
+# Type body length
+type_body_length:
+  warning: 300
+  error: 500
+
+# Identifier naming
+identifier_name:
+  min_length:
+    warning: 2
+    error: 1
+  max_length:
+    warning: 40
+    error: 50
+  excluded:
+    - x
+    - y
+    - ctx
+    - id
+    - URL
+
+# Type names
+type_name:
+  min_length:
+    warning: 3
+    error: 2
+  max_length:
+    warning: 40
+    error: 50
+
+# Large tuple
+large_tuple:
+  warning: 3
+  error: 4
+
+# Cyclomatic complexity
+cyclomatic_complexity:
+  warning: 10
+  error: 20
+
+# Nesting
+nesting:
+  type_level:
+    warning: 2
+  statement_level:
+    warning: 5
+
+# Custom rules for this project
+custom_rules:
+  # Ensure chart drawing functions have proper documentation
+  chart_function_docs:
+    name: "Chart Function Documentation"
+    regex: '(private func draw(Bar|Line|Pie)Chart)'
+    match_kinds:
+      - identifier
+    message: "Chart drawing functions should have proper documentation comments"
+    severity: warning
+
+  # Ensure color constants are properly named
+  color_naming:
+    name: "Color Naming Convention"
+    regex: 'let (?!.*Color).*Color\s*='
+    match_kinds:
+      - identifier
+    message: "Color constants should end with 'Color'"
+    severity: warning
+
+# Reporter configuration
+reporter: "xcode"
